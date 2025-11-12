@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Resource Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fdf9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    .page {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+    .active {
+      display: block;
+    }
+    input, textarea {
+      padding: 10px;
+      margin: 10px 0;
+      width: 80%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button, .button {
+      background-color: #2e8b57;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 20px;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover, .button:hover {
+      background-color: #256b45;
+    }
+    .container {
+      background-color: white;
+      width: 80%;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 8px 0;
+      font-weight: bold;
+      color: #2e8b57;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Educational Resource Hub</h1>
+  </header>
+
+  <!-- 🏠 Homepage -->
+  <div id="home" class="page active">
+    <h2>Welcome to the Resource Hub</h2>
+    <p>Find the knowledge you need, fast!</p>
+    <input type="text" placeholder="Search for textbooks, papers, guides..." /><br />
+    <a class="button" onclick="showPage('login')">Login</a>
+    <a class="button" onclick="showPage('login')">Sign Up</a>
+    <footer style="margin-top:50px; color:#555;">About | Contact</footer>
+  </div>
+
+  <!-- 🔐 Login Page -->
+  <div id="login" class="page">
+    <h2>Login</h2>
+    <div class="container">
+      <input type="text" placeholder="Email or Username" /><br />
+      <input type="password" placeholder="Password" /><br />
+      <button onclick="showPage('dashboard')">Log In</button><br />
+      <p><a href="#" style="color:#2e8b57;">Forgot Password?</a></p>
+    </div>
+    <button onclick="showPage('home')">Back to Home</button>
+  </div>
+
+  <!-- 📚 Dashboard -->
+  <div id="dashboard" class="page">
+    <h2>KL University Library Dashboard</h2>
+    <div class="container">
+      <h3>Subjects Available:</h3>
+      <ul>
+        <li>Maths</li>
+        <li>C Programming</li>
+        <li>DBMS</li>
+        <li>Front-End</li>
+        <li>English</li>
+        <li>Sports</li>
+      </ul>
+    </div>
+
+    <div class="container">
+      <h3>Feedback</h3>
+      <p>Please give your feedback below:</p>
+      <form onsubmit="event.preventDefault(); alert('Feedback submitted successfully!'); this.reset();">
+        <input type="text" placeholder="Your Name" required /><br />
+        <textarea placeholder="Write your feedback..." rows="4" required></textarea><br />
+        <button type="submit">Submit Feedback</button>
+      </form>
+    </div>
+    <button onclick="showPage('home')">Logout</button>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
